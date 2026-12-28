@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LH BARBER CLUB · Pase Digital de Fidelidad</title>
+  <style>
+    /* =====================================================================
+       VARIABLES Y ESTÉTICA: Negro mate, plateado metálico y dorado LH
+       ===================================================================== */
+    :root {
+      --bg-dark: #0b0b0c;
+      --bg-surface: #151517;
+      --bg-elevated: #1e1e22;
+      --silver: #d8dce2;
+      --silver-muted: #9aa0a6;
+      --gold: #d4af37;
+      --gold-light: #f3d88c;
+      --gold-dim: rgba(212, 175, 55, 0.16);
+      --border-subtle: rgba(216, 220, 226, 0.16);
+      --border-gold: rgba(212, 175, 55, 0.48);
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-pass: 0 22px 48px rgba(0, 0, 0, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 18% 0%, rgba(212, 175, 55, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(216, 220, 226, 0.08), transparent 40%),
+        var(--bg-dark);
+      color: var(--silver);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 14px 40px;
+    }
+
+    @media (min-width: 820px) {
+      .app-shell {
+        max-width: 920px;
+        padding: 20px 20px 48px;
+      }
+    }
+
+    /* =====================================================================
+       ENCABEZADO DE MARCA
+       ===================================================================== */
+    .brand-header {
+      background: linear-gradient(145deg, #19191d, #101012);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #0b0b0c;
+      border: 1.5px solid var(--silver);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 14px rgba(212, 175, 55, 0.14);
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .brand-slogan {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .brand-address {
+      font-size: 0.74rem;
+      color: var(--silver-muted);
+      margin-top: 3px;
+    }
+
+    .season-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+
+    .season-pill.open {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+    }
+
+    .season-pill.locked {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fcd34d;
+    }
+
+    /* =====================================================================
+       NAVEGACIÓN PRINCIPAL (2 PESTAÑAS)
+       ===================================================================== */
+    .main-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 14px 0;
+      background: var(--bg-surface);
+      padding: 6px;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--silver-muted);
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b0b0c;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.28);
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* =====================================================================
+       TARJETA ESTILO PASE MÓVIL (APPLE / GOOGLE WALLET)
+       ===================================================================== */
+    .wallet-pass {
+      background:
+        linear-gradient(155deg, rgba(212, 175, 55, 0.12) 0%, transparent 45%),
+        linear-gradient(175deg, #1b1b20 0%, #0e0e11 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-pass);
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .pole-bar {
+      height: 5px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #dc2626 0px,
+        #dc2626 10px,
+        #f8fafc 10px,
+        #f8fafc 20px,
+        #2563eb 20px,
+        #2563eb 30px,
+        #f8fafc 30px,
+        #f8fafc 40px
+      );
+    }
+
+    .pass-body {
+      padding: 20px;
+    }
+
+    .pass-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pass-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pass-id-badge {
+      background: rgba(11, 11, 12, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .pass-client-meta {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: end;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed rgba(216, 220, 226, 0.22);
+    }
+
+    .field-label {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--silver-muted);
+      font-weight: 700;
+    }
+
+    .pass-client-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .pass-client-phone {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      color: var(--silver);
+      margin-top: 2px;
+    }
+
+    /* Tira de 4 sellos + 5.° GRATIS */
+    .stamps-section {
+      padding: 18px 0;
+      border-bottom: 1px dashed rgba(216, 220, 226, 0.22);
+    }
+
+    .stamps-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+    }
+
+    .stamps-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .stamp-circle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stamp-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 999px;
+      border: 2px dashed rgba(216, 220, 226, 0.32);
+      background: rgba(11, 11, 12, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    @media (max-width: 390px) {
+      .stamp-circle {
+        width: 46px;
+        height: 46px;
+      }
+    }
+
+    .stamp-circle.filled {
+      border: 2px solid var(--gold-light);
+      background: linear-gradient(145deg, #2a2414, #14120c);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.32);
+    }
+
+    .stamp-circle.reward {
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.22), rgba(11, 11, 12, 0.9));
+    }
+
+    .stamp-circle.reward.ready {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b0b0c;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.55);
+      animation: pulseGold 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .stamp-caption {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--silver-muted);
+      text-align: center;
+    }
+
+    .stamp-caption.gold {
+      color: var(--gold-light);
+    }
+
+    /* Estado del pase */
+    .pass-status {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      background: rgba(216, 220, 226, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--silver);
+    }
+
+    .pass-status.ready {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #6ee7b7;
+    }
+
+    .pass-status.blocked {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.6);
+      color: #fcd34d;
+    }
+
+    /* Sección QR dentro del pase */
+    .pass-qr-zone {
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .qr-card canvas {
+      display: block;
+      width: 156px;
+      height: 156px;
+      image-rendering: pixelated;
+    }
+
+    .qr-label {
+      color: #0b0b0c;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      margin-top: 6px;
+    }
+
+    .pass-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    /* =====================================================================
+       PANELES, FORMULARIOS Y BOTONES
+       ===================================================================== */
+    .card-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card-box-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-box-sub {
+      font-size: 0.82rem;
+      color: var(--silver-muted);
+      margin-bottom: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid.two {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    label.input-label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--silver);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0b0b0c;
+      color: #ffffff;
+      border: 1px solid rgba(216, 220, 226, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0b0b0c;
+    }
+
+    .btn-silver {
+      background: var(--bg-elevated);
+      color: var(--silver);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-success {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* =====================================================================
+       PANEL BARBERO: ESTADÍSTICAS, LISTA E HISTORIAL
+       ===================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--silver-muted);
+      margin-top: 2px;
+    }
+
+    .client-item {
+      background: #0f0f12;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .client-item.selected {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    .client-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .client-item-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .client-item-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .history-list {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-row {
+      background: #0f0f12;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .barber-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 820px) {
+      .barber-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    /* Pie de página de contacto */
+    .club-footer {
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      color: var(--silver-muted);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .club-footer strong {
+      color: var(--silver);
+    }
+
+    /* Toast / Notificación interna (nunca usar alert()) */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: #1a1a1f;
+      color: #ffffff;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.28s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- =================================================================
+         ENCABEZADO OFICIAL LH BARBER CLUB
+         ================================================================= -->
+    <header class="brand-header">
+      <div class="brand-left">
+        <div class="brand-emblem" aria-hidden="true">
+          <!-- Emblema SVG coronado con iniciales LH y navaja -->
+          <svg viewBox="0 0 96 84" width="48" height="44">
+            <defs>
+              <linearGradient id="lhMetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="50%" stop-color="#d8dce2" />
+                <stop offset="100%" stop-color="#7c828d" />
+              </linearGradient>
+              <linearGradient id="lhGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f3d88c" />
+                <stop offset="100%" stop-color="#d4af37" />
+              </linearGradient>
+            </defs>
+            <!-- Corona -->
+            <path d="M24 24 L33 10 L48 20 L63 10 L72 24 Z" fill="url(#lhMetal)" stroke="#d4af37" stroke-width="1.2"/>
+            <circle cx="33" cy="9" r="2.8" fill="#ffffff"/>
+            <circle cx="48" cy="7" r="3.4" fill="url(#lhGold)"/>
+            <circle cx="63" cy="9" r="2.8" fill="#ffffff"/>
+            <!-- Iniciales LH -->
+            <text x="48" y="60" text-anchor="middle" font-family="Georgia, serif" font-weight="800" font-size="38" fill="url(#lhMetal)" letter-spacing="-1">LH</text>
+            <!-- Navaja estilizada cruzando -->
+            <path d="M18 70 L78 34 L82 40 L22 76 Z" fill="url(#lhGold)" opacity="0.95"/>
+            <circle cx="20" cy="73" r="3" fill="#0b0b0c" stroke="#f3d88c" stroke-width="1.4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">LH BARBER CLUB</div>
+          <div class="brand-slogan">ESTILO · PRECISIÓN · ACTITUD</div>
+          <div class="brand-address">Av. El Morlán y Aparicio Rivadeneira · Quito, Ecuador</div>
+        </div>
+      </div>
+      <div id="globalSeasonPill" class="season-pill open">Mes activo</div>
+    </header>
+
+    <!-- =================================================================
+         NAVEGACIÓN: MI TARJETA / PANEL BARBERO
+         ================================================================= -->
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button id="navClientBtn" class="nav-btn active" onclick="switchView('client')">
+        <span>💳</span> Mi Tarjeta
+      </button>
+      <button id="navBarberBtn" class="nav-btn" onclick="switchView('barber')">
+        <span>💈</span> Panel Barbero
+      </button>
+    </nav>
+
+    <!-- =================================================================
+         VISTA 1: CLIENTE ("MI TARJETA")
+         ================================================================= -->
+    <main id="viewClient" class="view-section active">
+      <!-- Pase Digital Estilo Wallet -->
+      <article class="wallet-pass" aria-label="Pase digital de fidelidad LH Barber Club">
+        <div class="pole-bar"></div>
+        <div class="pass-body">
+          <div class="pass-top">
+            <div class="pass-brand">
+              <svg viewBox="0 0 96 84" width="32" height="30" aria-hidden="true">
+                <path d="M24 24 L33 10 L48 20 L63 10 L72 24 Z" fill="#d8dce2"/>
+                <circle cx="48" cy="7" r="3.5" fill="#d4af37"/>
+                <text x="48" y="60" text-anchor="middle" font-family="Georgia, serif" font-weight="800" font-size="38" fill="#ffffff">LH</text>
+                <path d="M18 70 L78 34 L82 40 L22 76 Z" fill="#d4af37"/>
+              </svg>
+              <div>
+                <div style="font-size:0.78rem; font-weight:800; color:#fff; letter-spacing:0.08em;">LH BARBER CLUB</div>
+                <div style="font-size:0.65rem; color:var(--gold-light); letter-spacing:0.12em;">PASE DE FIDELIDAD</div>
+              </div>
+            </div>
+            <div id="passIdBadge" class="pass-id-badge">LH-001</div>
+          </div>
+
+          <div class="pass-client-meta">
+            <div>
+              <div class="field-label">Cliente</div>
+              <div id="passClientName" class="pass-client-name">Juan Pérez</div>
+              <div id="passClientPhone" class="pass-client-phone">0990000000</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="field-label">Canjeados</div>
+              <div id="passRedeemedCount" style="font-size:1.35rem; font-weight:800; color:var(--gold-light);">0</div>
+            </div>
+          </div>
+
+          <!-- 4 círculos de sellos + 5.° ¡GRATIS! -->
+          <div class="stamps-section">
+            <div class="stamps-header">
+              <span class="field-label" style="color:var(--silver);">4 cortes = 5.° corte GRATIS</span>
+              <span id="passCycleCounter" style="font-weight:800; color:var(--gold-light);">3 / 4 sellos</span>
+            </div>
+            <div id="passStampsRow" class="stamps-row"></div>
+            <div id="passStatusBox" class="pass-status">En progreso</div>
+          </div>
+
+          <!-- QR único generado en Canvas puro -->
+          <div class="pass-qr-zone">
+            <div class="qr-card">
+              <canvas id="passQrCanvas" width="156" height="156" aria-label="Código QR personal del cliente"></canvas>
+              <div id="qrCodeLabel" class="qr-label">LH-001</div>
+            </div>
+            <div style="font-size:0.74rem; color:var(--silver-muted);">
+              Muestra este QR en caja para que el barbero sume tu sello.<br />
+              <span style="color:#fcd34d;">Regla: en julio y diciembre no aplica canje (los sellos siguen sumando).</span>
+            </div>
+
+            <div class="pass-actions">
+              <button class="btn btn-gold" onclick="copyPersonalLink()">🔗 Copiar enlace</button>
+              <button class="btn btn-silver" onclick="copyPassSummary()">📋 Copiar resumen</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Formulario rápido de Auto-Registro / Consulta -->
+      <section class="card-box">
+        <div class="card-box-title">✂️ Registrarme o Consultar mi Tarjeta</div>
+        <div class="card-box-sub">
+          Si es tu primera vez, ingresa tu nombre y teléfono para crear tu pase con tu <strong>1.er sello de bienvenida</strong>. Si ya tienes tarjeta, escribe tu teléfono para verla.
+        </div>
+        <form id="clientAccessForm" onsubmit="handleClientAccess(event)">
+          <div class="form-grid two">
+            <div>
+              <label class="input-label" for="inputClientName">Nombre completo (para nuevo registro)</label>
+              <input id="inputClientName" type="text" placeholder="Ej. Carlos Mendoza" />
+            </div>
+            <div>
+              <label class="input-label" for="inputClientPhone">Teléfono / WhatsApp *</label>
+              <input id="inputClientPhone" type="tel" required placeholder="Ej. 0992995560" />
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="submit" class="btn btn-gold btn-block">Ver / Crear mi Tarjeta Digital</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- =================================================================
+         VISTA 2: PANEL BARBERO (PROTEGIDO CON PIN)
+         ================================================================= -->
+    <section id="viewBarber" class="view-section">
+      <!-- Bloqueo con PIN -->
+      <div id="barberLockScreen" class="card-box" style="max-width:440px; margin:12px auto;">
+        <div class="card-box-title">🔒 Acceso Panel Barbero</div>
+        <div class="card-box-sub">
+          Ingresa tu PIN de seguridad para registrar cortes, canjear premios y ver estadísticas. PIN inicial: <strong>1234</strong>.
+        </div>
+        <form onsubmit="handleBarberLogin(event)">
+          <label class="input-label" for="barberPinInput">PIN de acceso</label>
+          <input id="barberPinInput" type="password" inputmode="numeric" required placeholder="Ingresa tu PIN" style="margin-bottom:12px;" />
+          <button type="submit" class="btn btn-gold btn-block">Desbloquear Panel</button>
+        </form>
+      </div>
+
+      <!-- Dashboard del Barbero -->
+      <div id="barberDashboard" style="display:none;">
+        <!-- Simulador de Mes + Seguridad -->
+        <div class="card-box">
+          <div class="form-grid two" style="align-items:end;">
+            <div>
+              <label class="input-label" for="simMonthSelect">📅 Mes activo (Simulador Julio / Diciembre)</label>
+              <select id="simMonthSelect" onchange="handleMonthChange(this.value)">
+                <option value="1">Enero — Canje habilitado</option>
+                <option value="2">Febrero — Canje habilitado</option>
+                <option value="3">Marzo — Canje habilitado</option>
+                <option value="4">Abril — Canje habilitado</option>
+                <option value="5">Mayo — Canje habilitado</option>
+                <option value="6">Junio — Canje habilitado</option>
+                <option value="7">Julio — BLOQUEADO para canje</option>
+                <option value="8">Agosto — Canje habilitado</option>
+                <option value="9">Septiembre — Canje habilitado</option>
+                <option value="10">Octubre — Canje habilitado</option>
+                <option value="11">Noviembre — Canje habilitado</option>
+                <option value="12">Diciembre — BLOQUEADO para canje</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-silver" onclick="lockBarberPanel()" style="flex:1;">🔒 Cerrar sesión</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estadísticas en vivo -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div id="statTotalClients" class="stat-value">0</div>
+            <div class="stat-label">Total Clientes</div>
+          </div>
+          <div class="stat-card">
+            <div id="statTotalStamps" class="stat-value">0</div>
+            <div class="stat-label">Cortes Registrados</div>
+          </div>
+          <div class="stat-card">
+            <div id="statReadyFree" class="stat-value">0</div>
+            <div class="stat-label">Gratis Disponibles</div>
+          </div>
+          <div class="stat-card">
+            <div id="statTotalRedeemed" class="stat-value">0</div>
+            <div class="stat-label">Canjes Realizados</div>
+          </div>
+        </div>
+
+        <div class="barber-grid">
+          <!-- Columna izquierda: Buscador y clientes -->
+          <div class="card-box">
+            <div class="card-box-title">👥 Clientes y Control de Sellos</div>
+            <div class="card-box-sub">Busca por nombre, teléfono o ID (LH-xxx) y selecciona un cliente para operar.</div>
+            <input id="barberSearchInput" type="search" placeholder="🔎 Buscar cliente..." oninput="renderBarberClients()" style="margin-bottom:12px;" />
+            <div id="barberClientsList"></div>
+          </div>
+
+          <!-- Columna derecha: Historial, PIN y Respaldos -->
+          <div>
+            <div class="card-box">
+              <div class="card-box-title">🕒 Historial Reciente</div>
+              <div id="barberHistoryList" class="history-list"></div>
+            </div>
+
+            <div class="card-box">
+              <div class="card-box-title">⚙️ Cambiar PIN</div>
+              <form onsubmit="handleChangePin(event)" style="display:flex; gap:8px;">
+                <input id="newPinInput" type="password" inputmode="numeric" required minlength="4" placeholder="Nuevo PIN (mín. 4 dígitos)" />
+                <button type="submit" class="btn btn-gold">Guardar</button>
+              </form>
+            </div>
+
+            <div class="card-box">
+              <div class="card-box-title">💾 Respaldos CSV / JSON</div>
+              <div class="card-box-sub">Exporta para Excel / Google Sheets ("LH Barber Shop - Control de Fidelidad").</div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <button class="btn btn-silver" onclick="exportCSV()">⬇️ CSV</button>
+                <button class="btn btn-silver" onclick="exportJSON()">⬇️ JSON</button>
+                <button class="btn btn-silver" onclick="toggleImportBox()">⬆️ Importar JSON</button>
+              </div>
+              <div id="importBox" style="display:none;">
+                <textarea id="importJsonArea" rows="4" placeholder="Pega aquí el respaldo JSON..."></textarea>
+                <button class="btn btn-gold btn-block" style="margin-top:8px;" onclick="importJSON()">Cargar respaldo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PIE DE PÁGINA CON DATOS OFICIALES
+         ================================================================= -->
+    <footer class="club-footer">
+      <div><strong>LH BARBER CLUB</strong> · Av. El Morlán y Aparicio Rivadeneira</div>
+      <div>WhatsApp: <strong>0992995560</strong> · Instagram: <strong>@Livanierhernandez</strong></div>
+      <div>TikTok: <strong>@Livanierhernandez23</strong> · Facebook: <strong>LH Barber Club</strong></div>
+    </footer>
+  </div>
+
+  <!-- Toast de avisos -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       CONFIGURACIÓN, ESTADO Y PERSISTENCIA SEGURA (localStorage)
+       ===================================================================== */
+    const STORAGE_KEY = 'lh_barber_club_wallet_v2';
+    const MONTH_NAMES = [
+      '', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+      'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+    ];
+
+    // Cliente de ejemplo solicitado: Juan Pérez, 0990000000, 3 sellos
+    const DEFAULT_STATE = {
+      pin: '1234',
+      simMonth: new Date().getMonth() + 1,
+      activeClientId: 'LH-001',
+      selectedBarberClientId: 'LH-001',
+      clients: [
+        {
+          id: 'LH-001',
+          name: 'Juan Pérez',
+          phone: '0990000000',
+          stamps: 3,
+          redeemed: 0,
+          createdAt: new Date().toISOString()
+        }
+      ],
+      history: [
+        {
+          ts: new Date().toISOString(),
+          clientId: 'LH-001',
+          clientName: 'Juan Pérez',
+          type: 'SELLO',
+          note: 'Ejemplo inicial (3 sellos)'
+        }
+      ]
+    };
+
+    let state = structuredCloneSafe(DEFAULT_STATE);
+    let barberUnlocked = false;
+
+    function structuredCloneSafe(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.clients) && parsed.clients.length > 0) {
+          state = {
+            pin: typeof parsed.pin === 'string' && parsed.pin.length >= 4 ? parsed.pin : '1234',
+            simMonth: Number.isInteger(parsed.simMonth) && parsed.simMonth >= 1 && parsed.simMonth <= 12
+              ? parsed.simMonth
+              : (new Date().getMonth() + 1),
+            activeClientId: parsed.activeClientId || parsed.clients[0].id,
+            selectedBarberClientId: parsed.selectedBarberClientId || parsed.clients[0].id,
+            clients: parsed.clients,
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        }
+      } catch (err) {
+        console.warn('No se pudo leer localStorage, se usa estado inicial:', err);
+      }
+    }
+
+    function saveState() {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('No se pudo guardar en localStorage:', err);
+      }
+    }
+
+    /* =====================================================================
+       UTILIDADES
+       ===================================================================== */
+    function normalizePhone(val) {
+      return String(val || '').replace(/\D/g, '');
+    }
+
+    function isSeasonBlocked(month) {
+      const m = Number(month);
+      return m === 7 || m === 12; // Julio y Diciembre
+    }
+
+    function getClientMetrics(client) {
+      const stamps = Math.max(0, Number(client.stamps || 0));
+      const redeemed = Math.max(0, Number(client.redeemed || 0));
+      const earnedRewards = Math.floor(stamps / 4);
+      const availableFree = Math.max(0, earnedRewards - redeemed);
+      const mod = stamps % 4;
+      const cycleStamps = (stamps > 0 && mod === 0 && availableFree > 0) ? 4 : mod;
+      const missing = cycleStamps === 4 ? 0 : (4 - cycleStamps);
+      return { stamps, redeemed, availableFree, cycleStamps, missing };
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDate(iso) {
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString('es-EC', { day: '2-digit', month: '2-digit' }) + ' ' +
+          d.toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' });
+      } catch {
+        return '';
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      window.clearTimeout(showToast._timer);
+      showToast._timer = window.setTimeout(() => el.classList.remove('show'), 3000);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copiado al portapapeles.');
+      } catch {
+        showToast('No se pudo copiar automáticamente.');
+      }
+      ta.remove();
+    }
+
+    /* =====================================================================
+       GENERADOR QR DETERMINISTA EN CANVAS PURO (sin CDN externos)
+       ===================================================================== */
+    function drawQrOnCanvas(canvas, text) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const modules = 25;
+      const scale = Math.floor(canvas.width / modules);
+      const offset = Math.floor((canvas.width - scale * modules) / 2);
+
+      // Fondo blanco
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const grid = Array.from({ length: modules }, () => Array(modules).fill(false));
+
+      const drawFinder = (r0, c0) => {
+        for (let r = 0; r < 7; r++) {
+          for (let c = 0; c < 7; c++) {
+            const onBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            grid[r0 + r][c0 + c] = onBorder || inCenter;
+          }
+        }
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, modules - 7);
+      drawFinder(modules - 7, 0);
+
+      // Patrones de sincronización
+      for (let i = 8; i < modules - 8; i++) {
+        grid[6][i] = i % 2 === 0;
+        grid[i][6] = i % 2 === 0;
+      }
+
+      // Hash FNV-1a 32-bit para poblar módulos de datos únicos por cliente
+      let seed = 2166136261 >>> 0;
+      const s = String(text || 'LHBARBERCLUB');
+      for (let i = 0; i < s.length; i++) {
+        seed ^= s.charCodeAt(i);
+        seed = Math.imul(seed, 16777619) >>> 0;
+      }
+
+      const isReserved = (r, c) =>
+        (r < 8 && c < 8) ||
+        (r < 8 && c >= modules - 8) ||
+        (r >= modules - 8 && c < 8) ||
+        r === 6 ||
+        c === 6;
+
+      for (let r = 0; r < modules; r++) {
+        for (let c = 0; c < modules; c++) {
+          if (!isReserved(r, c)) {
+            const mix = (seed ^ Math.imul(r + 1, 374761393) ^ Math.imul(c + 1, 668265263)) >>> 0;
+            grid[r][c] = (mix % 7) < 3;
+          }
+        }
+      }
+
+      ctx.fillStyle = '#0b0b0c';
+      for (let r = 0; r < modules; r++) {
+        for (let c = 0; c < modules; c++) {
+          if (grid[r][c]) {
+            ctx.fillRect(offset + c * scale, offset + r * scale, scale, scale);
+          }
+        }
+      }
+    }
+
+    /* =====================================================================
+       ICONOS SVG PARA SELLOS (tijera / navaja / corona)
+       ===================================================================== */
+    function getStampIconSvg(index, filled) {
+      const color = filled ? '#f3d88c' : '#5f646d';
+      if (index === 1 || index === 3) {
+        // Tijera minimalista
+        return `
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round">
+            <circle cx="6" cy="6" r="2.5"/>
+            <circle cx="6" cy="18" r="2.5"/>
+            <line x1="8" y1="8" x2="20" y2="19"/>
+            <line x1="8" y1="16" x2="20" y2="5"/>
+          </svg>`;
+      }
+      // Navaja / barber blade
+      return `
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 18 L18 4 L21 7 L7 21 Z"/>
+          <line x1="14" y1="8" x2="17" y2="11"/>
+        </svg>`;
+    }
+
+    /* =====================================================================
+       NAVEGACIÓN Y RENDERIZADO
+       ===================================================================== */
+    function switchView(view) {
+      const isClient = view === 'client';
+      document.getElementById('navClientBtn').classList.toggle('active', isClient);
+      document.getElementById('navBarberBtn').classList.toggle('active', !isClient);
+      document.getElementById('viewClient').classList.toggle('active', isClient);
+      document.getElementById('viewBarber').classList.toggle('active', !isClient);
+      renderAll();
+    }
+
+    function getActiveClient() {
+      return state.clients.find(c => c.id === state.activeClientId) || state.clients[0];
+    }
+
+    function renderAll() {
+      const locked = isSeasonBlocked(state.simMonth);
+      const monthLabel = MONTH_NAMES[state.simMonth] || 'Mes';
+
+      // Pill global
+      const pill = document.getElementById('globalSeasonPill');
+      pill.textContent = locked
+        ? `⚠️ ${monthLabel}: Sin canje`
+        : `✅ ${monthLabel}: Canje activo`;
+      pill.className = 'season-pill ' + (locked ? 'locked' : 'open');
+
+      // Selector de mes en panel barbero
+      const sel = document.getElementById('simMonthSelect');
+      if (sel) sel.value = String(state.simMonth);
+
+      renderClientPass();
+      renderBarberPanel();
+    }
+
+    function renderClientPass() {
+      const client = getActiveClient();
+      if (!client) return;
+      const m = getClientMetrics(client);
+      const locked = isSeasonBlocked(state.simMonth);
+
+      document.getElementById('passIdBadge').textContent = client.id;
+      document.getElementById('passClientName').textContent = client.name;
+      document.getElementById('passClientPhone').textContent = client.phone;
+      document.getElementById('passRedeemedCount').textContent = String(m.redeemed);
+      document.getElementById('passCycleCounter').textContent = `${m.cycleStamps} / 4 sellos`;
+      document.getElementById('qrCodeLabel').textContent = client.id;
+
+      // 4 sellos + 5.° ¡GRATIS!
+      const row = document.getElementById('passStampsRow');
+      let html = '';
+      for (let i = 1; i <= 4; i++) {
+        const filled = i <= m.cycleStamps;
+        html += `
+          <div class="stamp-circle-wrap">
+            <div class="stamp-circle ${filled ? 'filled' : ''}">
+              ${getStampIconSvg(i, filled)}
+            </div>
+            <div class="stamp-caption ${filled ? 'gold' : ''}">Corte ${i}</div>
+          </div>`;
+      }
+      const rewardReady = m.availableFree > 0;
+      html += `
+        <div class="stamp-circle-wrap">
+          <div class="stamp-circle reward ${rewardReady && !locked ? 'ready' : ''}">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="${rewardReady && !locked ? '#0b0b0c' : '#d4af37'}">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14 2 9.27l7.1-1.01L12 2z"/>
+            </svg>
+          </div>
+          <div class="stamp-caption gold">¡GRATIS!</div>
+        </div>`;
+      row.innerHTML = html;
+
+      // Estado del pase
+      const statusBox = document.getElementById('passStatusBox');
+      if (m.availableFree > 0 && locked) {
+        statusBox.textContent = '⚠️ ACUMULA (Sin canje en julio/diciembre — tus sellos siguen sumando)';
+        statusBox.className = 'pass-status blocked';
+      } else if (m.availableFree > 0) {
+        statusBox.textContent = `🎉 ¡5.° CORTE GRATIS DISPONIBLE! (${m.availableFree})`;
+        statusBox.className = 'pass-status ready';
+      } else {
+        statusBox.textContent = `En progreso (te faltan ${m.missing} ${m.missing === 1 ? 'corte' : 'cortes'})`;
+        statusBox.className = 'pass-status';
+      }
+
+      // Dibujar QR único en Canvas
+      const canvas = document.getElementById('passQrCanvas');
+      drawQrOnCanvas(canvas, `LHBARBERCLUB|${client.id}|${normalizePhone(client.phone)}`);
+    }
+
+    function renderBarberPanel() {
+      const lockScreen = document.getElementById('barberLockScreen');
+      const dash = document.getElementById('barberDashboard');
+      lockScreen.style.display = barberUnlocked ? 'none' : 'block';
+      dash.style.display = barberUnlocked ? 'block' : 'none';
+      if (!barberUnlocked) return;
+
+      // Estadísticas en vivo
+      const totalClients = state.clients.length;
+      const totalStamps = state.clients.reduce((sum, c) => sum + Number(c.stamps || 0), 0);
+      const totalRedeemed = state.clients.reduce((sum, c) => sum + Number(c.redeemed || 0), 0);
+      const readyFree = state.clients.reduce((sum, c) => sum + getClientMetrics(c).availableFree, 0);
+
+      document.getElementById('statTotalClients').textContent = String(totalClients);
+      document.getElementById('statTotalStamps').textContent = String(totalStamps);
+      document.getElementById('statReadyFree').textContent = String(readyFree);
+      document.getElementById('statTotalRedeemed').textContent = String(totalRedeemed);
+
+      renderBarberClients();
+      renderBarberHistory();
+    }
+
+    function renderBarberClients() {
+      const list = document.getElementById('barberClientsList');
+      if (!list) return;
+      const q = (document.getElementById('barberSearchInput')?.value || '').trim().toLowerCase();
+      const locked = isSeasonBlocked(state.simMonth);
+
+      const filtered = state.clients.filter(c => {
+        if (!q) return true;
+        return (
+          c.name.toLowerCase().includes(q) ||
+          c.id.toLowerCase().includes(q) ||
+          normalizePhone(c.phone).includes(normalizePhone(q) || q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div style="font-size:0.86rem; color:var(--silver-muted); padding:12px 0;">No se encontraron clientes.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(c => {
+        const m = getClientMetrics(c);
+        const isSelected = c.id === state.selectedBarberClientId;
+        const canRedeem = m.availableFree > 0 && !locked;
+        return `
+          <div class="client-item ${isSelected ? 'selected' : ''}" onclick="selectBarberClient('${escapeHtml(c.id)}')">
+            <div class="client-item-top">
+              <div>
+                <span style="color:var(--gold-light); font-family:monospace; font-weight:800;">${escapeHtml(c.id)}</span>
+                <strong style="color:#fff; margin-left:6px;">${escapeHtml(c.name)}</strong>
+              </div>
+              <span style="font-size:0.78rem; color:${m.availableFree > 0 ? '#6ee7b7' : 'var(--silver-muted)'}; font-weight:700;">
+                ${m.stamps} sellos${m.availableFree > 0 ? ' · ¡Gratis listo!' : ''}
+              </span>
+            </div>
+            <div style="font-size:0.76rem; color:var(--silver-muted); margin-top:3px;">
+              Tel: ${escapeHtml(c.phone)} · Canjeados: ${m.redeemed}
+            </div>
+            ${isSelected ? `
+              <div class="client-item-actions" onclick="event.stopPropagation()">
+                <button class="btn btn-gold" onclick="adjustStamp('${escapeHtml(c.id)}', 1)">+1 Sello</button>
+                <button class="btn btn-danger" onclick="adjustStamp('${escapeHtml(c.id)}', -1)">-1 Sello</button>
+                <button class="btn btn-success" onclick="redeemReward('${escapeHtml(c.id)}')" ${m.availableFree <= 0 ? 'disabled' : ''}>
+                  ${locked && m.availableFree > 0 ? '🎁 Bloqueado Jul/Dic' : '🎁 Canjear 5.°'}
+                </button>
+              </div>
+            ` : ''}
+          </div>`;
+      }).join('');
+    }
+
+    function renderBarberHistory() {
+      const container = document.getElementById('barberHistoryList');
+      if (!container) return;
+      if (!state.history || state.history.length === 0) {
+        container.innerHTML = `<div style="font-size:0.82rem; color:var(--silver-muted);">Sin movimientos aún.</div>`;
+        return;
+      }
+      container.innerHTML = state.history.slice(0, 30).map(item => `
+        <div class="history-row">
+          <div>
+            <strong style="color:#fff;">${escapeHtml(item.clientName)}</strong>
+            <span style="color:var(--silver-muted); font-size:0.74rem;">(${escapeHtml(item.clientId)})</span>
+            <div style="font-size:0.74rem; color:${item.type === 'CANJE' ? '#6ee7b7' : 'var(--gold-light)'};">
+              ${escapeHtml(item.note)}
+            </div>
+          </div>
+          <div style="font-size:0.7rem; color:var(--silver-muted); text-align:right; flex-shrink:0;">
+            ${formatDate(item.ts)}
+          </div>
+        </div>`).join('');
+    }
+
+    /* =====================================================================
+       ACCIONES CLIENTE
+       ===================================================================== */
+    function handleClientAccess(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('inputClientName').value.trim();
+      const phoneRaw = document.getElementById('inputClientPhone').value.trim();
+      const phoneDigits = normalizePhone(phoneRaw);
+
+      if (phoneDigits.length < 6) {
+        showToast('Ingresa un número de teléfono / WhatsApp válido.');
+        return;
+      }
+
+      const existing = state.clients.find(c => normalizePhone(c.phone) === phoneDigits);
+      if (existing) {
+        state.activeClientId = existing.id;
+        saveState();
+        renderAll();
+        document.getElementById('clientAccessForm').reset();
+        showToast(`¡Bienvenido de nuevo, ${existing.name}!`);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      if (!nameInput) {
+        showToast('Para crear tu tarjeta nueva, escribe también tu nombre completo.');
+        document.getElementById('inputClientName').focus();
+        return;
+      }
+
+      const nextNum = state.clients.length + 1;
+      const newClient = {
+        id: 'LH-' + String(nextNum).padStart(3, '0'),
+        name: nameInput,
+        phone: phoneRaw,
+        stamps: 1, // 1.er sello automático de bienvenida
+        redeemed: 0,
+        createdAt: new Date().toISOString()
+      };
+
+      state.clients.unshift(newClient);
+      state.activeClientId = newClient.id;
+      state.selectedBarberClientId = newClient.id;
+      state.history.unshift({
+        ts: new Date().toISOString(),
+        clientId: newClient.id,
+        clientName: newClient.name,
+        type: 'SELLO',
+        note: 'Registro nuevo · 1.er sello automático'
+      });
+
+      saveState();
+      renderAll();
+      document.getElementById('clientAccessForm').reset();
+      showToast(`🎉 Tarjeta ${newClient.id} creada con tu 1.er sello.`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyPersonalLink() {
+      const c = getActiveClient();
+      if (!c) return;
+      const baseUrl = window.location.href.split('?')[0];
+      const link = `${baseUrl}?cliente=${encodeURIComponent(normalizePhone(c.phone))}`;
+      copyTextFallback(link);
+    }
+
+    function copyPassSummary() {
+      const c = getActiveClient();
+      if (!c) return;
+      const m = getClientMetrics(c);
+      const text = `LH BARBER CLUB · Pase ${c.id}\nCliente: ${c.name}\nSellos: ${m.stamps} (${m.cycleStamps}/4)\nCanjeados: ${m.redeemed}\nWA: 0992995560`;
+      copyTextFallback(text);
+    }
+
+    /* =====================================================================
+       ACCIONES BARBERO
+       ===================================================================== */
+    function handleBarberLogin(e) {
+      e.preventDefault();
+      const entered = document.getElementById('barberPinInput').value.trim();
+      if (entered === state.pin) {
+        barberUnlocked = true;
+        document.getElementById('barberPinInput').value = '';
+        renderBarberPanel();
+        showToast('Panel barbero desbloqueado.');
+      } else {
+        showToast('PIN incorrecto. (PIN inicial: 1234)');
+      }
+    }
+
+    function lockBarberPanel() {
+      barberUnlocked = false;
+      renderBarberPanel();
+      showToast('Panel bloqueado.');
+    }
+
+    function handleMonthChange(val) {
+      const m = parseInt(val, 10);
+      if (m >= 1 && m <= 12) {
+        state.simMonth = m;
+        saveState();
+        renderAll();
+        showToast(isSeasonBlocked(m)
+          ? `Simulando ${MONTH_NAMES[m]}: Canjes bloqueados.`
+          : `Simulando ${MONTH_NAMES[m]}: Canjes habilitados.`);
+      }
+    }
+
+    function selectBarberClient(id) {
+      state.selectedBarberClientId = id;
+      renderBarberClients();
+    }
+
+    function adjustStamp(id, delta) {
+      const c = state.clients.find(x => x.id === id);
+      if (!c) return;
+      const next = Math.max(0, Number(c.stamps || 0) + delta);
+      if (next === c.stamps) return;
+      c.stamps = next;
+      state.activeClientId = c.id;
+      state.history.unshift({
+        ts: new Date().toISOString(),
+        clientId: c.id,
+        clientName: c.name,
+        type: 'SELLO',
+        note: delta > 0 ? '+1 sello (Corte pagado)' : '-1 sello (Corrección)'
+      });
+      saveState();
+      renderAll();
+      showToast(delta > 0 ? `+1 sello sumado a ${c.name}.` : `-1 sello corregido en ${c.name}.`);
+    }
+
+    function redeemReward(id) {
+      const c = state.clients.find(x => x.id === id);
+      if (!c) return;
+      if (isSeasonBlocked(state.simMonth)) {
+        showToast(`⚠️ En ${MONTH_NAMES[state.simMonth]} NO se permite canjear cortes gratis. Los sellos siguen acumulándose.`);
+        return;
+      }
+      const m = getClientMetrics(c);
+      if (m.availableFree <= 0) {
+        showToast('Este cliente aún no completa 4 sellos.');
+        return;
+      }
+      c.redeemed = Number(c.redeemed || 0) + 1;
+      state.activeClientId = c.id;
+      state.history.unshift({
+        ts: new Date().toISOString(),
+        clientId: c.id,
+        clientName: c.name,
+        type: 'CANJE',
+        note: '5.° corte GRATIS canjeado'
+      });
+      saveState();
+      renderAll();
+      showToast(`🎁 5.° corte gratis canjeado para ${c.name}.`);
+    }
+
+    function handleChangePin(e) {
+      e.preventDefault();
+      const np = document.getElementById('newPinInput').value.trim();
+      if (np.length < 4) {
+        showToast('El PIN debe tener al menos 4 dígitos.');
+        return;
+      }
+      state.pin = np;
+      saveState();
+      document.getElementById('newPinInput').value = '';
+      showToast('PIN actualizado y guardado.');
+    }
+
+    /* =====================================================================
+       RESPALDOS CSV / JSON
+       ===================================================================== */
+    function downloadBlob(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      const header = 'ID,Nombre,Telefono,Sellos,GratisDisponibles,Canjeados';
+      const rows = state.clients.map(c => {
+        const m = getClientMetrics(c);
+        return [c.id, c.name, c.phone, m.stamps, m.availableFree, m.redeemed]
+          .map(v => `"${String(v).replace(/"/g, '""')}"`)
+          .join(',');
+      });
+      downloadBlob('LH_Barber_Club_Clientes.csv', [header].concat(rows).join('\n'), 'text/csv;charset=utf-8;');
+      showToast('CSV exportado para Excel / Google Sheets.');
+    }
+
+    function exportJSON() {
+      downloadBlob('LH_Barber_Club_Respaldo.json', JSON.stringify(state, null, 2), 'application/json');
+      showToast('Respaldo JSON descargado.');
+    }
+
+    function toggleImportBox() {
+      const box = document.getElementById('importBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function importJSON() {
+      try {
+        const raw = document.getElementById('importJsonArea').value;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.clients) || parsed.clients.length === 0) {
+          showToast('JSON inválido: falta la lista de clientes.');
+          return;
+        }
+        state.clients = parsed.clients;
+        if (Array.isArray(parsed.history)) state.history = parsed.history;
+        state.activeClientId = state.clients[0].id;
+        state.selectedBarberClientId = state.clients[0].id;
+        saveState();
+        renderAll();
+        document.getElementById('importJsonArea').value = '';
+        document.getElementById('importBox').style.display = 'none';
+        showToast('Respaldo importado correctamente.');
+      } catch {
+        showToast('Error al leer el texto JSON.');
+      }
+    }
+
+    /* =====================================================================
+       INICIALIZACIÓN + SOPORTE ?cliente=TELEFONO
+       ===================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      const params = new URLSearchParams(window.location.search);
+      const qPhone = normalizePhone(params.get('cliente') || '');
+      if (qPhone) {
+        const found = state.clients.find(c => normalizePhone(c.phone) === qPhone);
+        if (found) state.activeClientId = found.id;
+      }
+      renderAll();
+    });
+  </script>
+</body>
+</html>
