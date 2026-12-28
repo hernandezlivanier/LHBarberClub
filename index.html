@@ -1615,5 +1615,27 @@
       renderAll();
     });
   </script>
+</script>
+<script>
+  const LH_API_URL = "https://script.google.com/macros/s/AKfycbzI76AWU0y_sQsKRu98ZqB4oQkiu71fzCjuxgl5rHrwGExFOGrat1KlUEbunmx-XXLC1w/exec";
+  async function lhSyncCliente(payload) {
+    if (!LH_API_URL || LH_API_URL.includes("PEGA_AQUI")) return null;
+    return fetch(LH_API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+  }
+  async function lhFetchClientes(telefono = "") {
+    if (!LH_API_URL || LH_API_URL.includes("PEGA_AQUI")) return [];
+    const q = telefono ? `?telefono=${encodeURIComponent(telefono)}` : "";
+    const res = await fetch(`${LH_API_URL}${q}`);
+    const data = await res.json();
+    return data.clientes || [];
+  }
+</script>
+</body>
+</html>
 </body>
 </html>
